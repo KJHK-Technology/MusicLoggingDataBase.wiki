@@ -56,3 +56,9 @@ END IF;
 END IF;
 END
 </pre>
+
+Trigger to have central time field:
+this is on the kjhk_music table BEFORE INSERT:
+<pre>
+SET NEW.central_time = convert_tz(NEW.timestamp, 'UTC', 'CST')
+</pre>

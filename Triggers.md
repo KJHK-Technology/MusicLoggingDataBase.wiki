@@ -33,15 +33,16 @@ note dynamic sql is not allowed in triggers in this version (5.5) so we have to 
 BEGIN
 
 DECLARE rot TINYINT;
+IF(NEW.form_id = 10) THEN
 
 IF (NEW.field_number = 4) THEN
-INSERT INTO `kjhk_music` (id, song) VALUES(NEW.id, NEW.value) ON DUPLICATE KEY UPDATE song=NEW.value;
+INSERT INTO `kjhk_music` (id, song) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE song=NEW.value;
 
 ELSEIF(NEW.field_number = 3) THEN
-INSERT INTO `kjhk_music` (id, album) VALUES(NEW.id, NEW.value) ON DUPLICATE KEY UPDATE album=NEW.value;
+INSERT INTO `kjhk_music` (id, album) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE album=NEW.value;
 
 ELSEIF(NEW.field_number = 2) THEN
-INSERT INTO `kjhk_music` (id, artist) VALUES(NEW.id, NEW.value) ON DUPLICATE KEY UPDATE artist=NEW.value;
+INSERT INTO `kjhk_music` (id, artist) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE artist=NEW.value;
 
 ELSEIF(NEW.field_number = 6) THEN
  IF(NEW.value = 'Rotation')THEN
@@ -49,9 +50,9 @@ ELSEIF(NEW.field_number = 6) THEN
  ELSE
   SET rot=0;
  END IF;
- INSERT INTO `kjhk_music` (id, rotation) VALUES(NEW.id, rot) ON DUPLICATE KEY UPDATE rotation=rot;
+ INSERT INTO `kjhk_music` (id, rotation) VALUES(NEW.lead_id, rot) ON DUPLICATE KEY UPDATE rotation=rot;
 
 END IF;
- 
-END;
+END IF;
+END
 </pre>

@@ -28,27 +28,30 @@ id	central_time	song	album	artist	rotation	program	timestamp	djrealname	djname	m
 </pre>
 
 ## lead detail trigger:
+note dynamic sql is not allowed in triggers in this version (5.5) so we have to make separate statements for each. 
+<pre>
+BEGIN
+
+DECLARE rot TINYINT;
 
 IF (NEW.field_number = 4) THEN
- @field='song';
- END IF;
- IF (NEW.field_number = 3) THEN
- @field='album';
- END IF;
- IF (NEW.field_number = 2) THEN
- @field='artist';
- END IF;
- IF (NEW.field_number = 6) THEN
- @field='rotation';
- END IF;
- 
- IF(NEW.user_agent = "API") THEN
-   SET @manual=0;
+INSERT INTO `kjhk_music` (id, song) VALUES(NEW.id, NEW.value) ON DUPLICATE KEY UPDATE song=NEW.value;
+
+ELSEIF(NEW.field_number = 3) THEN
+INSERT INTO `kjhk_music` (id, album) VALUES(NEW.id, NEW.value) ON DUPLICATE KEY UPDATE album=NEW.value;
+
+ELSEIF(NEW.field_number = 2) THEN
+INSERT INTO `kjhk_music` (id, artist) VALUES(NEW.id, NEW.value) ON DUPLICATE KEY UPDATE artist=NEW.value;
+
+ELSEIF(NEW.field_number = 6) THEN
+ IF(NEW.value = 'Rotation')THEN
+  SET rot=1;
  ELSE
-   SET @manual=1;  
+  SET rot=0;
  END IF;
- 
- INSERT INTO `kjhk_music` (id, timestamp, manual) VALUES(NEW.id, NEW.date_created, @manual) ON DUPLICATE KEY UPDATE    
-timestamp=NEW.date_created, manual=@manual;
+ INSERT INTO `kjhk_music` (id, rotation) VALUES(NEW.id, rot) ON DUPLICATE KEY UPDATE rotation=rot;
 
 END IF;
+ 
+END;
+</pre>

@@ -1,8 +1,8 @@
-Note: [In a BEFORE trigger, the NEW value for an AUTO_INCREMENT column is 0, not the sequence number that is generated automatically when the new row actually is inserted.](https://dev.mysql.com/doc/refman/5.5/en/trigger-syntax.html)
+This section explains the process of adding the triggers to the tables we are interested in. If you are lost, read the [[Background | Background ]] section. 
 
 
-## lead trigger:
-<code><pre>
+## `wp_rg_lead` trigger:
+<pre>
 BEGIN
 DECLARE manman TINYINT;
 IF (NEW.form_id = 10) THEN
@@ -18,10 +18,15 @@ timestamp=NEW.date_created, manual=manman;
 
 END IF;
 END
-
-
 </pre>
-</code>
+### Explanation:
+
+In a BEFORE trigger, the NEW value for an AUTO_INCREMENT column is 0, not the sequence number that is generated automatically when the new row actually is inserted [Read here](https://dev.mysql.com/doc/refman/5.5/en/trigger-syntax.html). Therefore, our triggers must live in the AFTER land (immediately after data is entered in the database. BEFORE triggers can modify the data before it is entered. We don't need to do that anyway; we just wanna steal it).
+* Surrounding our trigger with BEGIN and END is necessary (I think) for declaring variables inside. There are several different types of variables scopically speaking, but we want the "smallest" as possible since it will change on each data entry.
+* If the data being entered belongs to form 10 we care, otherwise, we do nothing. We give no effs. Our variable `manman` indicates if the song was logged manually or not. It is true (1) or false (0). 
+* We then insert that information into our new database table `kjhk_music`. We must have the on duplicate key clause in case the trigger(s) from the `wg_lead_detail` happen first and create the entry for this song. It's nondeterministic who gets data first (idk, up to gravity forms peepes). 
+
+
 Column titles:
 <pre>
 id	central_time	song	album	artist	rotation	program	timestamp	djrealname	djname	manual

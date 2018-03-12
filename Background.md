@@ -57,3 +57,10 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`kjhkorg`@`localhost` SQL SECURITY DEFINER VI
 ## Problem
 This worked, and all appeared to be well, except it is looking like these views are use a significant amount of the cpu and are perhaps the cause of our 6 second server response time. LOL.
 
+## Solution
+Therefore, the plan is to create a new table (instead of the views) to store song information. Yes, this will use more space, but it is textual and therefore minor. The benefit of this is it also begins to distance us from gravity forms/views. We don't need any of their stuff to insert data into this table or access it.
+
+To do this, the plan is to set MYSQL triggers on both of the aforementioned tables to update/create information in this new table.
+
+See the [[Triggers|Triggers]] section to continue reading.
+

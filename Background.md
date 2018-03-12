@@ -1,5 +1,4 @@
-Gravity Forms stores data in wordpress in two tables (that we are concerned with anyway. There are actually many tables, and it took a decent amount of research to find the tables yeah tables turned out to be plural that contained the information about logging music we are interested in.). We will not be modifying them, but adding additional functionality.
-
+Gravity Forms stores data in wordpress in two tables (that we are concerned with anyway. There are actually many tables, and it took a decent amount of research to find the tables yeah tables turned out to be plural that contained the information about logging music we are interested in.).
 
 ## **Table 1**: `wp_rg_lead`
 

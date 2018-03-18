@@ -65,7 +65,8 @@ Therefore, the plan is to create a new table (instead of the views) to store son
 
 To do this, the plan is to set MYSQL triggers on both of the aforementioned tables to update/create information in this new table.
 
-The next section ([[kjhk_music|kjhk_music]]) discusses the newly created table to store our music log: 
+The next section ([[kjhk_music|kjhk_music]]) discusses the newly created table to store our music log.
+
 The section after that ([[Triggers|Triggers]]) discusses how to automatically populate this new table from the two table populated by gravity forms submissions (`wp_lead` and `wp_lead_detail` as seen above) 
 See the  section to continue reading.
 

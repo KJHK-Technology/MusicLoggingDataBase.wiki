@@ -8,12 +8,12 @@ DECLARE manman TINYINT;
 IF (NEW.form_id = 10) THEN
  
  IF(NEW.user_agent = "API") THEN
-   SET manman = 0;
+   SET manman=0;
  ELSE
-   SET manman = 1;  
+   SET manman=1;  
  END IF;
  
- INSERT INTO `kjhk_music` (id,log_id, timestamp, manual) VALUES(NEW.id, NEW.id, NEW.date_created, manman) ON DUPLICATE KEY UPDATE    
+ INSERT INTO `kjhk_music` (log_id, timestamp, manual) VALUES(NEW.id, NEW.date_created, manman) ON DUPLICATE KEY UPDATE    
 timestamp=NEW.date_created, manual=manman;
 
 END IF;
@@ -27,13 +27,8 @@ In a BEFORE trigger, the NEW value for an AUTO_INCREMENT column is 0, not the se
 * We then insert that information into our new database table `kjhk_music`. We must have the on duplicate key clause in case the trigger(s) from the `wg_lead_detail` happen first and create the entry for this song. It's nondeterministic who gets data first (idk, up to gravity forms peepes). 
 
 
-Column titles:
-<pre>
-id	central_time	song	album	artist	rotation	program	timestamp	djrealname	djname	manual
-</pre>
-
 ## lead detail trigger:
-note dynamic sql is not allowed in triggers in this version (5.5) so we have to make separate statements for each. 
+note dynamic sql is not allowed in triggers in this version (5.5) so we have to make separate statements for each case. 
 <pre>
 BEGIN
 
@@ -41,13 +36,13 @@ DECLARE rot TINYINT;
 IF(NEW.form_id = 10) THEN
 
 IF (NEW.field_number = 4) THEN
-INSERT INTO `kjhk_music` (id, song) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE song=NEW.value;
+INSERT INTO `kjhk_music` (log_id, song) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE song=NEW.value;
 
 ELSEIF(NEW.field_number = 3) THEN
-INSERT INTO `kjhk_music` (id, album) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE album=NEW.value;
+INSERT INTO `kjhk_music` (log_id, album) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE album=NEW.value;
 
 ELSEIF(NEW.field_number = 2) THEN
-INSERT INTO `kjhk_music` (id, artist) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE artist=NEW.value;
+INSERT INTO `kjhk_music` (log_id, artist) VALUES(NEW.lead_id, NEW.value) ON DUPLICATE KEY UPDATE artist=NEW.value;
 
 ELSEIF(NEW.field_number = 6) THEN
  IF(NEW.value = 'Rotation')THEN
@@ -55,7 +50,7 @@ ELSEIF(NEW.field_number = 6) THEN
  ELSE
   SET rot=0;
  END IF;
- INSERT INTO `kjhk_music` (id, rotation) VALUES(NEW.lead_id, rot) ON DUPLICATE KEY UPDATE rotation=rot;
+ INSERT INTO `kjhk_music` (log_id, rotation) VALUES(NEW.lead_id, rot) ON DUPLICATE KEY UPDATE rotation=rot;
 
 END IF;
 END IF;
@@ -65,5 +60,5 @@ END
 Trigger to have central time field:
 this is on the kjhk_music table BEFORE INSERT:
 <pre>
-SET NEW.central_time = convert_tz(NEW.timestamp, 'UTC', 'CST')
+SET NEW.central_time = convert_tz(NEW.timestamp, 'UTC', 'CST6CDT')
 </pre>
